@@ -53,6 +53,8 @@ func TestDecoder_Decode(t *testing.T) {
 			h.Handle("/schemas/ids/42", http.HandlerFunc(func(rw http.ResponseWriter, req *http.Request) {
 				assert.Equal(t, "GET", req.Method)
 
+				// Test only: a fake registry returning a fixed JSON schema to the test client
+				// nosemgrep: go.lang.security.audit.xss.no-direct-write-to-responsewriter.no-direct-write-to-responsewriter
 				_, _ = rw.Write([]byte(test.schema))
 			}))
 			srv := httptest.NewServer(h)

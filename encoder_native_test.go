@@ -2,6 +2,7 @@ package avro_test
 
 import (
 	"bytes"
+	"math"
 	"math/big"
 	"testing"
 	"time"
@@ -429,6 +430,44 @@ func TestEncoder_Time_Date(t *testing.T) {
 
 	require.NoError(t, err)
 	assert.Equal(t, []byte{0xCA, 0xAD, 0x2A}, buf.Bytes())
+}
+
+func TestEncoder_Time_DateOutOfRange(t *testing.T) {
+	defer ConfigTeardown()
+
+	schema := `{"type":"int","logicalType":"date"}`
+	for _, d := range []time.Time{
+		time.Unix((math.MaxInt32+1)*86400, 0).UTC(),
+		time.Unix((math.MinInt32-1)*86400, 0).UTC(),
+	} {
+		buf := bytes.NewBuffer([]byte{})
+		enc, err := avro.NewEncoder(schema, buf)
+		require.NoError(t, err)
+
+		err = enc.Encode(d)
+
+		require.Error(t, err)
+		assert.Empty(t, buf.Bytes())
+	}
+}
+
+func TestEncoder_Time_TimeMillisOutOfRange(t *testing.T) {
+	defer ConfigTeardown()
+
+	schema := `{"type":"int","logicalType":"time-millis"}`
+	for _, d := range []time.Duration{
+		(math.MaxInt32 + 1) * time.Millisecond,
+		(math.MinInt32 - 1) * time.Millisecond,
+	} {
+		buf := bytes.NewBuffer([]byte{})
+		enc, err := avro.NewEncoder(schema, buf)
+		require.NoError(t, err)
+
+		err = enc.Encode(d)
+
+		require.Error(t, err)
+		assert.Empty(t, buf.Bytes())
+	}
 }
 
 func TestEncoder_Time_TimestampMillis(t *testing.T) {
