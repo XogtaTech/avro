@@ -1,6 +1,8 @@
 package ocf
 
 import (
+	// Test only: random filler bytes for codec round trips, no secrecy needed
+	// nosemgrep: go.lang.security.audit.crypto.math_random.math-random-used
 	"math/rand"
 	"testing"
 

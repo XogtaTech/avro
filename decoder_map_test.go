@@ -302,6 +302,7 @@ func (t textUnmarshallerNope) UnmarshalText(text []byte) error {
 	if err != nil {
 		return err
 	}
+	//lint:ignore SA4006 the value receiver is the point: this type proves a non-pointer TextUnmarshaler cannot populate the map key
 	t = textUnmarshallerNope(i)
 	return nil
 }

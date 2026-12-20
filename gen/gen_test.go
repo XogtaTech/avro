@@ -448,5 +448,5 @@ func removeSpaceAndEmptyLines(goCode []byte) []string {
 // removeMoreThanOneConsecutiveSpaces replaces all sequences of more than one space, with a single one
 func removeMoreThanOneConsecutiveSpaces(lineBytes []byte) string {
 	lines := strings.TrimSpace(string(lineBytes))
-	return strings.Join(regexp.MustCompile("\\s+|\\t+").Split(lines, -1), " ")
+	return strings.Join(regexp.MustCompile(`\s+|\t+`).Split(lines, -1), " ")
 }

@@ -10,7 +10,7 @@ import (
 	"maps"
 	"slices"
 	"strings"
-	"text/template"
+	"text/template" // nosemgrep: go.lang.security.audit.xss.import-text-template.import-text-template -- renders Go code, not HTML
 	"unicode/utf8"
 
 	"github.com/ettle/strcase"

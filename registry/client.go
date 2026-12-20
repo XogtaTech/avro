@@ -125,6 +125,8 @@ type SchemaInfo struct {
 // IDBytes returns 4 bytes that represent the schema ID.
 func (s SchemaInfo) IDBytes() []byte {
 	result := make([]byte, 4)
+	// #nosec G115 -- the Confluent wire format carries the schema ID as 4 bytes; the registry assigns IDs as positive
+	// 32-bit integers, so the conversion is exact
 	binary.BigEndian.PutUint32(result, uint32(s.ID))
 	return result
 }
