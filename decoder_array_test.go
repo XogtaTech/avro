@@ -5,9 +5,9 @@ import (
 	"math"
 	"testing"
 
-	"github.com/hamba/avro/v2"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/xogtatech/avro/v2"
 )
 
 func TestDecoder_ArrayInvalidType(t *testing.T) {
