@@ -5,7 +5,7 @@ import (
 	"math/big"
 	"time"
 
-	"github.com/hamba/avro/v2"
+	"github.com/xogtatech/avro/v2"
 )
 
 // InnerRecord is a generated struct.

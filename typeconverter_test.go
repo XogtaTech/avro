@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"math/big"
 
-	"github.com/hamba/avro/v2"
+	"github.com/xogtatech/avro/v2"
 )
 
 var (
